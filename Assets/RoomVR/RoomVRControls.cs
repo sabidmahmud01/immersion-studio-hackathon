@@ -3,15 +3,21 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.XR;
 
-[DefaultExecutionOrder(100)]
+// Move the rig before RegularGrabber updates the held furniture's position.
+[DefaultExecutionOrder(-100)]
 public sealed class RoomVRControls : MonoBehaviour
 {
     [Range(.3f,2f)] public float walkSpeed=1.2f;
     [Range(.1f,.5f)] public float stickDeadzone=.2f;
+    [Range(15f,120f)] public float turnSpeed=60f;
+    [Range(10f,60f)] public float lookSpeed=30f;
+    public bool allowStickPitch=true;
+    [Range(0f,45f)] public float maxLookPitch=30f;
     const float BodyRadius=.15f;
     CapsuleCollider bodyProbe;
     Transform head,rightHand,rooms,room;
     RegularGrabber grabber;
+    WIMController[] miniatureControllers;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void Boot()
@@ -29,6 +35,10 @@ public sealed class RoomVRControls : MonoBehaviour
         var probeObject=new GameObject("Walking collision probe");probeObject.transform.SetParent(transform,false);
         bodyProbe=probeObject.AddComponent<CapsuleCollider>();bodyProbe.enabled=false;bodyProbe.radius=BodyRadius;
         grabber=rightHand.GetComponentInChildren<RegularGrabber>(true);
+        if(grabber)grabber.LocomotionOwnsStick=true;
+        miniatureControllers=FindObjectsByType<WIMController>(FindObjectsInactive.Include)
+            .Where(c=>c.gameObject.scene==gameObject.scene).ToArray();
+        foreach(var controller in miniatureControllers)controller.LocomotionOwnsStick=true;
         var leaf=Resources.Load<GameObject>("VRDoorLeaf");
         foreach(Transform fullRoom in rooms)
         {
@@ -47,14 +57,13 @@ public sealed class RoomVRControls : MonoBehaviour
         if(!rooms || !head || !rightHand)return;
         room=rooms.Cast<Transform>().FirstOrDefault(t=>t.gameObject.activeInHierarchy);
         if(!room)return;
+        UpdateLook();
         var device=InputDevices.GetDeviceAtXRNode(XRNode.RightHand);
         if(!device.isValid)return;
         device.TryGetFeatureValue(CommonUsages.isTracked,out bool tracked);
-        device.TryGetFeatureValue(CommonUsages.gripButton,out bool gripping);
-        bool holding=gripping || (grabber && grabber.IsHoldingObject);
         if(!tracked)return;
         Physics.SyncTransforms();
-        if(!holding && device.TryGetFeatureValue(CommonUsages.primary2DAxis,out Vector2 stick))
+        if(device.TryGetFeatureValue(CommonUsages.primary2DAxis,out Vector2 stick))
         {
             float magnitude=Mathf.Clamp01(stick.magnitude);
             if(magnitude>stickDeadzone)
@@ -67,11 +76,51 @@ public sealed class RoomVRControls : MonoBehaviour
             }
         }
     }
+    float StickAxis(float value)
+    {
+        return Mathf.Abs(value)<=stickDeadzone?0:Mathf.Sign(value)*(Mathf.Abs(value)-stickDeadzone)/(1-stickDeadzone);
+    }
+    void UpdateLook()
+    {
+        var device=InputDevices.GetDeviceAtXRNode(XRNode.LeftHand);
+        if(!device.isValid || !device.TryGetFeatureValue(CommonUsages.isTracked,out bool tracked) || !tracked)return;
+        device.TryGetFeatureValue(CommonUsages.primary2DAxis,out Vector2 stick);
+        device.TryGetFeatureValue(CommonUsages.primary2DAxisClick,out bool resetPitch);
+        float yaw=StickAxis(stick.x),pitch=allowStickPitch?StickAxis(stick.y):0;
+        if(yaw==0 && pitch==0 && !resetPitch)return;
+        float dt=Mathf.Min(Time.deltaTime,.05f);
+        var angles=transform.eulerAngles;
+        float tilt=Mathf.DeltaAngle(0,angles.x);
+        tilt=resetPitch?0:Mathf.Clamp(tilt-pitch*lookSpeed*dt,-maxLookPitch,maxLookPitch);
+        // Rotate around the headset, not the rig origin: seated/room-scale offsets
+        // must not orbit the player through a wall. Never overwrite tracked camera pose.
+        var pivot=head.position;
+        transform.rotation=Quaternion.Euler(tilt,angles.y+yaw*turnSpeed*dt,0);
+        transform.position+=pivot-head.position;
+        SyncViewMarker();
+    }
+    void OnDestroy()
+    {
+        if(grabber)grabber.LocomotionOwnsStick=false;
+        if(miniatureControllers!=null)
+            foreach(var controller in miniatureControllers)if(controller)controller.LocomotionOwnsStick=false;
+    }
     bool Blocks(Collider collider)
     {
         if(!collider || collider.transform==room || !collider.transform.IsChildOf(room))return false;
+        // These rasterized floor-tile gaps constrain furniture placement, not people.
+        // They also cover interior thresholds (including the kitchen/hall doorway).
+        // Keep them enabled for placement, but use the actual walls/doors for walking.
+        if(collider.name.StartsWith("Outside floor plan "))return false;
         var item=collider.GetComponentInParent<Grabbable>();
         if(item && item.isCamera)return false;
+        if(item && grabber && grabber.HeldObject)
+        {
+            var held=grabber.HeldObject;
+            var reference=held.GetComponent<DReference>();
+            // A miniature grab drives its full-size counterpart as well.
+            if(item==held || (reference && reference.referObj==item.transform))return false;
+        }
         return collider.bounds.max.y>room.position.y+.09f;
     }
     static float BoundedStep(float current,float delta,float min,float max)
@@ -82,7 +131,7 @@ public sealed class RoomVRControls : MonoBehaviour
     }
     void Move(Vector3 movement)
     {
-        // Sweeps include trigger furniture and the existing floor-plan void blockers.
+        // Sweeps include trigger furniture, but exclude placement-only floor-plan gaps.
         // A CharacterController alone would ignore those trigger colliders.
         var bounds=room.GetComponent<BoxCollider>().bounds;
         var next=head.position+movement;
@@ -126,11 +175,19 @@ public sealed class RoomVRControls : MonoBehaviour
             movement=Vector3.ProjectOnPlane(movement-step,normal);
         }
         transform.position+=moved;
+        SyncViewMarker();
+    }
+    void SyncViewMarker()
+    {
         var pair=room.GetComponent<RReference>();
         if(pair && pair.referredRoom)
         {
             var marker=pair.referredRoom.GetComponentsInChildren<Grabbable>().FirstOrDefault(g=>g.isCamera);
-            if(marker && !marker.GetCurrentGrabber())marker.transform.localPosition=transform.position;
+            if(marker && !marker.GetCurrentGrabber())
+            {
+                marker.transform.localPosition=transform.position;
+                marker.transform.localRotation=Quaternion.Euler(0,head.eulerAngles.y,0);
+            }
         }
     }
 }
