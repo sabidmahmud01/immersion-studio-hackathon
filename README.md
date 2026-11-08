@@ -52,7 +52,36 @@ Starts when you press Play in the **DollhouseFamily** scene.
 
 ## VR: Quest Touch controllers
 
-### Right controller
+### DollhouseFamily scene
+
+#### Right controller
+
+| Input | Action |
+| --- | --- |
+| Thumbstick | Walk (in the direction you are looking) |
+| Grip (hold) | Grab furniture (ray in the room, bubble cursor inside the miniature) |
+| Grip (release) | Place furniture |
+| B (hold ~0.5 s, while holding) | Delete furniture |
+
+#### Left controller
+
+| Input | Action |
+| --- | --- |
+| Thumbstick left / right | Turn |
+| Thumbstick up / down | Tilt view up / down |
+| Thumbstick click | Reset view tilt |
+| X | Show/hide the furniture catalogue |
+
+#### Doors
+
+| Input | Action |
+| --- | --- |
+| Walk up to a door | Opens automatically |
+| Walk away from a door | Closes automatically |
+
+### BaselineRoom and DollhouseApartment scenes
+
+#### Right controller
 
 | Input | Action |
 | --- | --- |
@@ -62,7 +91,7 @@ Starts when you press Play in the **DollhouseFamily** scene.
 | Thumbstick up / down (while holding) | Resize furniture |
 | B (hold ~0.5 s, while holding) | Delete furniture |
 
-### Left controller
+#### Left controller
 
 | Input | Action |
 | --- | --- |
