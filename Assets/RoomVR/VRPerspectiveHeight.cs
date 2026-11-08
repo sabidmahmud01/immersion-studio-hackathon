@@ -2,8 +2,6 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
-using UnityEngine.XR;
-using CommonUsages = UnityEngine.XR.CommonUsages;
 
 // Keep tracked poses intact; an extra parent offsets both the headset and hands.
 [DefaultExecutionOrder(-110)]
@@ -15,7 +13,14 @@ public sealed class VRPerspectiveHeight : MonoBehaviour
     static readonly string[] Names = { "Normal", "Adult", "Toddler", "Dog", "Custom" };
     Transform head, rooms, offset, trackingRoot;
     TextMesh notice;
-    bool clickHeld;
+    static VRPerspectiveHeight active;
+    static Rect ControlRect => new Rect(Mathf.Max(8, Screen.width - 335), 65, 325, 205);
+
+    // Input System mouse coordinates start at the bottom; IMGUI starts at the top.
+    public static bool PointerOverControls(Vector2 pointer) => active && active.isActiveAndEnabled
+        && ControlRect.Contains(new Vector2(pointer.x, Screen.height - pointer.y));
+
+    void OnEnable() => active = this;
     float noticeUntil;
     string message;
 
@@ -50,7 +55,7 @@ public sealed class VRPerspectiveHeight : MonoBehaviour
         notice.GetComponent<MeshRenderer>().sharedMaterial = notice.font.material;
         notice.fontSize = 48;
         notice.color = Color.white;
-        Show("Normal height\nClick left stick to change perspective", 8);
+        Show("Normal height\nPerspective controlled by PC operator", 8);
     }
 
     void InitializeOffset(Transform trackedRoot)
@@ -62,14 +67,9 @@ public sealed class VRPerspectiveHeight : MonoBehaviour
 
     void Update()
     {
-        var device = InputDevices.GetDeviceAtXRNode(XRNode.LeftHand);
-        bool pressed = device.isValid && device.TryGetFeatureValue(CommonUsages.isTracked, out bool tracked) && tracked
-            && device.TryGetFeatureValue(CommonUsages.primary2DAxisClick, out bool click) && click;
-        bool next = pressed && !clickHeld;
-        clickHeld = pressed;
         var keyboard = Keyboard.current;
         if (keyboard != null && keyboard.f7Key.wasPressedThisFrame) SelectPerspective(0);
-        else if (next || (keyboard != null && keyboard.f6Key.wasPressedThisFrame)) CyclePerspective();
+        else if (keyboard != null && keyboard.f6Key.wasPressedThisFrame) CyclePerspective();
         if (notice) notice.gameObject.SetActive(Time.unscaledTime < noticeUntil);
     }
 
@@ -131,16 +131,33 @@ public sealed class VRPerspectiveHeight : MonoBehaviour
 
     void OnGUI()
     {
-        GUI.Box(new Rect(Screen.width - 315, 65, 305, 65),
-            "Perspective: " + CurrentLabel + "\nF6: next   F7: normal   |   VR: left stick click\n" +
-            (Time.unscaledTime < noticeUntil ? message : ""));
+        int previousDepth = GUI.depth;
+        GUI.depth = -100; // Above the desktop room render texture.
+        var rect = ControlRect;
+        GUI.Box(rect, "VR perspective — PC operator");
+        GUI.BeginGroup(rect);
+        GUI.Label(new Rect(12, 24, 301, 22), "Current: " + CurrentLabel + "   |   F6: next / F7: normal");
+        for (int i = 0; i < Names.Length; i++)
+        {
+            string label = (i == CurrentPerspective ? "• " : "") + Names[i];
+            if (GUI.Button(new Rect(12 + (i % 3) * 102, 50 + (i / 3) * 32, 97, 28), label))
+                SelectPerspective(i);
+        }
+        GUI.Label(new Rect(12, 116, 135, 22), "Custom: " + customEyeHeight.ToString("0.00") + " m");
+        customEyeHeight = GUI.HorizontalSlider(new Rect(145, 123, 90, 20), customEyeHeight, .4f, 2.2f);
+        if (GUI.Button(new Rect(242, 114, 71, 27), "Apply")) SelectPerspective(4);
+        var statusStyle = new GUIStyle(GUI.skin.label) { wordWrap = true };
+        GUI.Label(new Rect(12, 148, 301, 50), Time.unscaledTime < noticeUntil ? message :
+            "Choose the VR player's eye height. Headset movement remains tracked.", statusStyle);
+        GUI.EndGroup();
+        GUI.depth = previousDepth;
     }
 
     void OnDisable()
     {
         if (offset) offset.localPosition = Vector3.zero;
         CurrentPerspective = 0;
-        clickHeld = false;
+        if (active == this) active = null;
         if (notice) notice.gameObject.SetActive(false);
     }
 

@@ -12,7 +12,7 @@ public partial class DesktopDesigner
     CursorLockMode previousLock;
     bool previousCursorVisible;
     // All picking uses the same viewport rectangle as the rendered desktop camera.
-    bool InRoomView(Vector2 p) => p.x >= SidebarWidth && p.x < Screen.width && p.y > 42 && p.y < Screen.height - 58;
+    bool InRoomView(Vector2 p) => p.x >= SidebarWidth && p.x < Screen.width && p.y > 42 && p.y < Screen.height - 58 && !VRPerspectiveHeight.PointerOverControls(p);
     Ray PointerRay(Vector2 p) => view.ViewportPointToRay(new Vector3((p.x - SidebarWidth) / Mathf.Max(1, Screen.width - SidebarWidth), p.y / Mathf.Max(1, Screen.height), 0));
     bool FloorPoint(Vector2 p, out Vector3 point)
     {
