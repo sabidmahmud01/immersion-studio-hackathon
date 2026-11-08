@@ -12,6 +12,8 @@ public class RegularGrabber : Grabber
 
     Grabbable grabbedObject;
     public bool IsHoldingObject => grabbedObject != null;
+    public Grabbable HeldObject => grabbedObject;
+    public bool LocomotionOwnsStick { get; set; }
     Quaternion grabAngle;
     //Vector3 DeltaPos;
 
@@ -466,6 +468,7 @@ public class RegularGrabber : Grabber
 
     public void ManipulateModel(InputAction.CallbackContext context)
     {
+        if (LocomotionOwnsStick) return;
         if (grabbed && grabbedObject)
         {
             Vector2 inputAxes = context.action.ReadValue<Vector2>();

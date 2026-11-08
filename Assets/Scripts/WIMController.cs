@@ -8,6 +8,7 @@ public class WIMController : MonoBehaviour
     public InputActionProperty manipulateAction;
     public InputActionProperty triggerAction;
     public InputActionProperty wareHouseAction;
+    public bool LocomotionOwnsStick { get; set; }
 
     //private
     private float angleY = 0f;
@@ -84,6 +85,7 @@ public class WIMController : MonoBehaviour
 
 
     public void ManipulateWIM(InputAction.CallbackContext context) {
+        if (LocomotionOwnsStick) return;
         Vector2 inputAxes = context.action.ReadValue<Vector2>();
         if (currWIM && !changeRoom) {
             
