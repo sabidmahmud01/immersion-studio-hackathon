@@ -11,6 +11,7 @@ public class RegularGrabber : Grabber
     Grabbable currentObject;
 
     Grabbable grabbedObject;
+    public bool IsHoldingObject => grabbedObject != null;
     Quaternion grabAngle;
     //Vector3 DeltaPos;
 
@@ -609,4 +610,5 @@ public class RegularGrabber : Grabber
     }
 
 }
+
 

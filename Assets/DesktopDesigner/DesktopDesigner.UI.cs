@@ -271,7 +271,8 @@ public partial class DesktopDesigner
 
     void DrawSelection(Rect rect)
     {
-        Fill(rect, new Color(.095f, .13f, .18f));
+        Fill(rect, selected ? new Color(.10f, .23f, .23f) : new Color(.095f, .13f, .18f));
+        if(selected)Fill(new Rect(rect.x,rect.y,4,rect.height),accent);
         GUI.Label(new Rect(22, rect.y + 12, rect.width - 44, 20), selected ? "SELECTED ITEM" : "DIRECT MANIPULATION", mutedStyle);
         GUI.Label(new Rect(22, rect.y + 35, rect.width - 44, 36), selected ? FriendlyName(selected.name) : "Click and drag any furniture.", labelStyle);
         if (rect.height > 100)
@@ -331,3 +332,4 @@ public partial class DesktopDesigner
         uiTextures.Clear();
     }
 }
+

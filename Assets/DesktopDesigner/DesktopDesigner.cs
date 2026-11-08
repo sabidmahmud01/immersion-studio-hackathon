@@ -18,7 +18,7 @@ public partial class DesktopDesigner : MonoBehaviour
     Quaternion originalRot;
     Vector3 focus;
     float yaw = 45, zoom = 13, spacing = .5f;
-    bool snap = true, grid = true;
+    bool snap = false, grid = true;
     string category = "", search = "", message = "Drag furniture to rearrange your room";
     Vector2 scroll;
     Material ghostMaterial, lineMaterial;
@@ -408,6 +408,7 @@ public partial class DesktopDesigner : MonoBehaviour
         EndLook();
         Cancel();
         DisposeStyles();
+        DisposeSelection();
         if (view)
             Destroy(view.gameObject);
         if (screen)
@@ -432,3 +433,4 @@ public class DesignerGrid : MonoBehaviour
             owner.DrawGrid();
     }
 }
+
