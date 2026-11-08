@@ -139,7 +139,7 @@ public sealed class RoomVRControls : MonoBehaviour
         movement=new Vector3(next.x-head.position.x,0,next.z-head.position.z);
         var moved=Vector3.zero;
         float floor=room.position.y;
-        float height=Mathf.Clamp(head.position.y-floor,.7f,1.7f);
+        float height=Mathf.Clamp(head.position.y-floor,.36f,2.4f);
         bodyProbe.height=height-.06f;bodyProbe.center=Vector3.zero;
         // Recover existing overlaps before sweeping, including furniture moved onto the player.
         for(int recovery=0;recovery<4;recovery++)
