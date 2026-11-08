@@ -1,0 +1,915 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3755253d1d5053544abfa7fc56864ae9, type: 3}
+  m_Name: DesignerCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::DesignerCatalog
+  items:
+  - label: Struct Architrave 01
+    category: 01_Structure
+    prefab: {fileID: 719430347566570814, guid: 3985aec1b3a894860b6cfc40fb71d68a, type: 3}
+  - label: Struct Beam 01
+    category: 01_Structure
+    prefab: {fileID: 3397555741017879559, guid: 3eb70cdbfb93b47a4a6bde804a48ca55, type: 3}
+  - label: Struct BrickWall 01
+    category: 01_Structure
+    prefab: {fileID: 1404108080494229106, guid: 05b601008cd8d4bff9801def1491aca3, type: 3}
+  - label: Struct Ceiling 01
+    category: 01_Structure
+    prefab: {fileID: 7431151159827484431, guid: cc43e6e01cbcd4b31970a0f7fed99914, type: 3}
+  - label: Struct Chimney 01
+    category: 01_Structure
+    prefab: {fileID: 6141031885674545975, guid: 426ba51b383954833adedea648884058, type: 3}
+  - label: Struct Column 01
+    category: 01_Structure
+    prefab: {fileID: 7368217727280641137, guid: 7abb9050b82e147cc94371f554d8f03e, type: 3}
+  - label: Struct Corner 01
+    category: 01_Structure
+    prefab: {fileID: 1117154321182733161, guid: 2f08e5e0a4c2e49bbb890afedf2b9803, type: 3}
+  - label: Struct Cove 01
+    category: 01_Structure
+    prefab: {fileID: 1605634120234722360, guid: 1aff6f5a4859e4e4db8a1937e1cf0426, type: 3}
+  - label: Struct Doorway 01
+    category: 01_Structure
+    prefab: {fileID: 4737781023739407740, guid: 1345b954877b149c28ac3076a1ff576f, type: 3}
+  - label: Struct Fireplace 01
+    category: 01_Structure
+    prefab: {fileID: 3893955914676044409, guid: 0013e1bd9a65944b1a0acd606ecf9116, type: 3}
+  - label: Struct Floor 01
+    category: 01_Structure
+    prefab: {fileID: 7724413183890585519, guid: 1a90758f36535402eb77e81263ff0cfa, type: 3}
+  - label: Struct Floor 06
+    category: 01_Structure
+    prefab: {fileID: 105538721357017591, guid: 103288a5d2f76432aab4922df45a94db, type: 3}
+  - label: Struct Floor 08
+    category: 01_Structure
+    prefab: {fileID: 2559156764335746997, guid: 011aa41ebb6c14c6492d4c45c760c2e7, type: 3}
+  - label: Struct Floor 10
+    category: 01_Structure
+    prefab: {fileID: 6699022873208408524, guid: e7e91c52b86814cb187665604b9bf808, type: 3}
+  - label: Open Arch 01
+    category: 02_Openings
+    prefab: {fileID: 4883470295125841243, guid: 6eddbda1e13a94ddda887d21b15626c7, type: 3}
+  - label: Open Divider 01
+    category: 02_Openings
+    prefab: {fileID: 7200999179601022496, guid: b3679ba5fd94742e68bd329c88aa279c, type: 3}
+  - label: Open DoorLeaf 01
+    category: 02_Openings
+    prefab: {fileID: 7655035173468732645, guid: bf66dc95b8a3e44789ff5ea3ee746beb, type: 3}
+  - label: Open DoorSet 01
+    category: 02_Openings
+    prefab: {fileID: 1543073336713130591, guid: d4898ea32e99042f998bc37e4a5f8f6e, type: 3}
+  - label: Open Escutcheon 01
+    category: 02_Openings
+    prefab: {fileID: 6256794805822537067, guid: 1d59ab7afaee740dc8e33852742fc5aa, type: 3}
+  - label: Open Frame 01
+    category: 02_Openings
+    prefab: {fileID: 1801423224177655918, guid: a4b8ecfb0d70e480cb02255a5710ad53, type: 3}
+  - label: Open Handle 01
+    category: 02_Openings
+    prefab: {fileID: 1356068871166344429, guid: 3a96364df2f0541c389f1dad683aea01, type: 3}
+  - label: Open Hatch 01
+    category: 02_Openings
+    prefab: {fileID: 4591825134767201681, guid: afa5a04c21203485dabee18eb3df2cf7, type: 3}
+  - label: Open Hinge 01
+    category: 02_Openings
+    prefab: {fileID: 8925572780668584610, guid: fca1b88fc67734f51aa693792d917cd2, type: 3}
+  - label: Open Shutter 01
+    category: 02_Openings
+    prefab: {fileID: 5111232582397644595, guid: b95d02bdb8d1a43858ff99b29174ed16, type: 3}
+  - label: Open Sill 01
+    category: 02_Openings
+    prefab: {fileID: 1796896203174694819, guid: a7ec1698851cc4f3882c924a8cac8c2f, type: 3}
+  - label: Open Threshold 01
+    category: 02_Openings
+    prefab: {fileID: 4387241824289791809, guid: 696b30775a29c4b068826b0dc767455b, type: 3}
+  - label: Open WinBox 01
+    category: 02_Openings
+    prefab: {fileID: 6483182011899200464, guid: 83d1674275c45448792a4fedb99d5f95, type: 3}
+  - label: Open Window 01
+    category: 02_Openings
+    prefab: {fileID: 7753003537075405740, guid: a80409680cfb94675ba3e14221c4b353, type: 3}
+  - label: Stair Baluster 01
+    category: 03_Stairs
+    prefab: {fileID: 1615911651090206474, guid: bbcee25a1e4034c95b6c0bd43ddfd743, type: 3}
+  - label: Stair Flight 01
+    category: 03_Stairs
+    prefab: {fileID: 2236285096492586946, guid: 3b1603034b00f41a5904591a7685dada, type: 3}
+  - label: Stair FlightBoxed 01
+    category: 03_Stairs
+    prefab: {fileID: 8913411564344927867, guid: 287664d0709514c9fa8d8eacd3efea9e, type: 3}
+  - label: Stair FlightHalf 01
+    category: 03_Stairs
+    prefab: {fileID: 6062461251241091936, guid: a14ede611f99d4efa991500f8fc4f17b, type: 3}
+  - label: Stair FlightOpen 01
+    category: 03_Stairs
+    prefab: {fileID: 7436474622374326202, guid: a674dea6adeaa4149b2a5255750c8335, type: 3}
+  - label: Stair GlassPanel 01
+    category: 03_Stairs
+    prefab: {fileID: 3748529807829434371, guid: d1d44e7096ce049af963b9d2cbc9403c, type: 3}
+  - label: Stair HalfTurn 01
+    category: 03_Stairs
+    prefab: {fileID: 5763609051863166422, guid: a908a0a8d3cd64433a02de164eb7cc8d, type: 3}
+  - label: Stair Understairs 01
+    category: 03_Stairs
+    prefab: {fileID: 846030333935316793, guid: 078072bd5641c4f1bbaa5af8b9900568, type: 3}
+  - label: Seat Armchair 01
+    category: 04_Seating
+    prefab: {fileID: 5646153375101185308, guid: 30c14b4ec3dd440d4b9c3f8ae6a10c9e, type: 3}
+  - label: Seat Armchair 02
+    category: 04_Seating
+    prefab: {fileID: 1658239625112311984, guid: d76bdba62bb004cd0bf26fdacf40e8bc, type: 3}
+  - label: Seat Armchair 03
+    category: 04_Seating
+    prefab: {fileID: 6564456495957492395, guid: e0143dabb51ea4eaa8bf2a1123d95b44, type: 3}
+  - label: Seat Armchair 04
+    category: 04_Seating
+    prefab: {fileID: 5557215709933997665, guid: 47ad44f6b22b742408e58abe7030adf3, type: 3}
+  - label: Seat Armchair 05
+    category: 04_Seating
+    prefab: {fileID: 854572862368150466, guid: 5bc64dfbcb26949b78e4c4bbd1b80f9b, type: 3}
+  - label: Seat Armchair 06
+    category: 04_Seating
+    prefab: {fileID: 1059193002505195325, guid: 520d10e5936b541938192d96f42e95bf, type: 3}
+  - label: Seat Armchair 07
+    category: 04_Seating
+    prefab: {fileID: 979999007498384254, guid: bf4d792ddafe8465b9ea1aef93ad7533, type: 3}
+  - label: Seat Bench 01
+    category: 04_Seating
+    prefab: {fileID: 7487221772318613895, guid: 95ca94b4f788f436392ff7daf47af44d, type: 3}
+  - label: Seat Chair 01
+    category: 04_Seating
+    prefab: {fileID: 467001367214809898, guid: 608afaaf63b884e7c8fbb84301601c8d, type: 3}
+  - label: Seat Sofa 01
+    category: 04_Seating
+    prefab: {fileID: 7914599552170552112, guid: 3392b6a2b4103473b88b24101998300d, type: 3}
+  - label: Seat Sofa 02
+    category: 04_Seating
+    prefab: {fileID: 1178782831004784390, guid: 9e3fcd0a087034bd1beeb6c9a9dc8875, type: 3}
+  - label: Seat Stool 01
+    category: 04_Seating
+    prefab: {fileID: 5478102947589592928, guid: 2a51fa60e36c64f3799d637b7ca8561e, type: 3}
+  - label: Table Coffee 01
+    category: 05_Tables
+    prefab: {fileID: 138395739780435412, guid: ff20e8b48968e443192892cb1a7fb4c0, type: 3}
+  - label: Table Coffee 02
+    category: 05_Tables
+    prefab: {fileID: 4755940296248147542, guid: a7a5b9d7a25b94476a89bf81ff3286cf, type: 3}
+  - label: Table Coffee 03
+    category: 05_Tables
+    prefab: {fileID: 5569501276745069220, guid: 22282b4b58f2d49e1a98df534a536b05, type: 3}
+  - label: Table Coffee 04
+    category: 05_Tables
+    prefab: {fileID: 4505136800294127038, guid: 70dcaa356ca1e4f3fae9d2add82e569d, type: 3}
+  - label: Table Coffee 05
+    category: 05_Tables
+    prefab: {fileID: 4497754491566032960, guid: 3653883003e564492be0c1fd02b66bbc, type: 3}
+  - label: Table Coffee 06
+    category: 05_Tables
+    prefab: {fileID: 4764724199213388907, guid: 0a048a2bf02c942c88a32eec461356a5, type: 3}
+  - label: Table Console 01
+    category: 05_Tables
+    prefab: {fileID: 1226488468530971690, guid: 3aa50ffd8dd604966be377e771095556, type: 3}
+  - label: Table Dining 01
+    category: 05_Tables
+    prefab: {fileID: 305263861533936214, guid: e5a0371093e0b47f995c0a03c5d32341, type: 3}
+  - label: Table Hall 01
+    category: 05_Tables
+    prefab: {fileID: 5120473703666366382, guid: ad419532f5054421e830221aedfa5b1b, type: 3}
+  - label: Table Nest 01
+    category: 05_Tables
+    prefab: {fileID: 4483627469623162399, guid: 6fdfaeb17ac6e47e38b391632c110fab, type: 3}
+  - label: Table Occasional 01
+    category: 05_Tables
+    prefab: {fileID: 1243600577451683772, guid: c0e6d7bb44c354d79abe73d6ebb4a49f, type: 3}
+  - label: Table Side 01
+    category: 05_Tables
+    prefab: {fileID: 3083580500299707786, guid: cb0097b9336c14f769cbfd063f384ce9, type: 3}
+  - label: Storage Bookcase 01
+    category: 06_Storage
+    prefab: {fileID: 6254852114844529006, guid: 8bd967ee39d994d27bbaf85eb4974fe9, type: 3}
+  - label: Storage Bookcase 02
+    category: 06_Storage
+    prefab: {fileID: 2708011531060405565, guid: 7a4c7a50368cf455984c9ca903732738, type: 3}
+  - label: Storage Bookcase 03
+    category: 06_Storage
+    prefab: {fileID: 562327070018325356, guid: 6afc5dffa0f894393806a935542d5436, type: 3}
+  - label: Storage Bookcase 04
+    category: 06_Storage
+    prefab: {fileID: 1716366332584939284, guid: 085575d59ec5b44fca946c107cee3572, type: 3}
+  - label: Storage Bookcase 05
+    category: 06_Storage
+    prefab: {fileID: 2328293427570909865, guid: 2e140b704af804712901568ed53d4845, type: 3}
+  - label: Storage Bookcase 06
+    category: 06_Storage
+    prefab: {fileID: 6492583133049507610, guid: 999dca9896e8f41cb8b72782b5d258b9, type: 3}
+  - label: Storage Bookcase 07
+    category: 06_Storage
+    prefab: {fileID: 7887525694163546569, guid: ed71c143fde0e47f1a516882acdcca85, type: 3}
+  - label: Storage Bookcase 08
+    category: 06_Storage
+    prefab: {fileID: 267571303316813334, guid: 6785162c1481a44d2b2f870279c09437, type: 3}
+  - label: Storage Box 01
+    category: 06_Storage
+    prefab: {fileID: 128588459068978479, guid: 270e7591e2eb742e7bd17434a3b61531, type: 3}
+  - label: Storage Cabinet 01
+    category: 06_Storage
+    prefab: {fileID: 7748010185426979982, guid: 57f315b2d78554649923ff86bc31034f, type: 3}
+  - label: Storage Drawers 01
+    category: 06_Storage
+    prefab: {fileID: 7684580353246867678, guid: 93f44d3e0127646259d43a8a11416655, type: 3}
+  - label: Storage HallUnit 01
+    category: 06_Storage
+    prefab: {fileID: 303414507358270044, guid: 5825e19ec279d486e86f78bad8688306, type: 3}
+  - label: Storage Shelving 01
+    category: 06_Storage
+    prefab: {fileID: 5046180942239445631, guid: 9bcfdd36760984643b278f1ed725e660, type: 3}
+  - label: Storage ShoeCabinet 01
+    category: 06_Storage
+    prefab: {fileID: 7895788461190912968, guid: f3026e9379526415392224053d851261, type: 3}
+  - label: Storage Sideboard 01
+    category: 06_Storage
+    prefab: {fileID: 7455029232711089626, guid: 4fd41e2c77c6e4383a3a498d7922f7f8, type: 3}
+  - label: Storage TVUnit 01
+    category: 06_Storage
+    prefab: {fileID: 8068123728368777766, guid: f11ff1b41863b44d2aab3d7a14f2bf45, type: 3}
+  - label: Storage WallCube 01
+    category: 06_Storage
+    prefab: {fileID: 6437163927534329050, guid: e762f478f83274187a255cceb3c057fd, type: 3}
+  - label: Storage Wardrobe 01
+    category: 06_Storage
+    prefab: {fileID: 1943946343885074679, guid: 79c6d7774b559408591dab74590b1c67, type: 3}
+  - label: Bed Base 01
+    category: 07_Bedroom
+    prefab: {fileID: 8306122410839871397, guid: 336d7ca3389084293b13b3b5eda3b59c, type: 3}
+  - label: Bed Bassinet 01
+    category: 07_Bedroom
+    prefab: {fileID: 6500327733031604507, guid: e48f6f82578a74140b91dced7543527a, type: 3}
+  - label: Bed Bunk 01
+    category: 07_Bedroom
+    prefab: {fileID: 8383651448715080100, guid: 315de8eaf77d04293acc2ebfb7331323, type: 3}
+  - label: Bed Canopy 01
+    category: 07_Bedroom
+    prefab: {fileID: 698023743558796023, guid: 498f0fef838674682aa8df885a9ab34c, type: 3}
+  - label: Bed Crib 01
+    category: 07_Bedroom
+    prefab: {fileID: 8929575873862061856, guid: 64146610d64c8410b91cca22dc0fca50, type: 3}
+  - label: Bed Double 01
+    category: 07_Bedroom
+    prefab: {fileID: 7089438267738876238, guid: 4c3c48b4afe174bd9bc06c01fb995521, type: 3}
+  - label: Bed Nightstand 01
+    category: 07_Bedroom
+    prefab: {fileID: 6601713729667884597, guid: 114276df7835f4121a4e4a50a0e01517, type: 3}
+  - label: Bed Ottoman 01
+    category: 07_Bedroom
+    prefab: {fileID: 2180645595046557196, guid: 94ad1984e4e614043a74938d174a7847, type: 3}
+  - label: Kitchen Base 01
+    category: 08_Kitchen
+    prefab: {fileID: 6614566434219504540, guid: b911ad003ef364719bb0ac13f9e7e019, type: 3}
+  - label: Kitchen BreakfastBar 01
+    category: 08_Kitchen
+    prefab: {fileID: 3942741104120838624, guid: c422233c7e792417593e5216694b389c, type: 3}
+  - label: Kitchen Corner 01
+    category: 08_Kitchen
+    prefab: {fileID: 2505142201950573968, guid: 50a39085c53d54b64834c1c6c2d25137, type: 3}
+  - label: Kitchen Cornice 01
+    category: 08_Kitchen
+    prefab: {fileID: 2365771058579456374, guid: cce121b03da6b4937ab2bf2ad1cc575e, type: 3}
+  - label: Kitchen EndPanel 01
+    category: 08_Kitchen
+    prefab: {fileID: 8216325174465188463, guid: 9fc4971897a49442dbb021c0e2fc4ac7, type: 3}
+  - label: Kitchen Extractor 01
+    category: 08_Kitchen
+    prefab: {fileID: 5554156096032585440, guid: 43810abe9148b4b328e11829eaa41565, type: 3}
+  - label: Kitchen Island 01
+    category: 08_Kitchen
+    prefab: {fileID: 3791087545474776374, guid: fd347bb23900e4797bc858650686cda4, type: 3}
+  - label: Kitchen Pelmet 01
+    category: 08_Kitchen
+    prefab: {fileID: 8508087769003382524, guid: b5a35859ac70a4417b69e09bc6b85c2c, type: 3}
+  - label: Kitchen Plinth 01
+    category: 08_Kitchen
+    prefab: {fileID: 5879522948246328861, guid: 66b252ecc7c194f6686bec1bbafc85b6, type: 3}
+  - label: Kitchen Sink 01
+    category: 08_Kitchen
+    prefab: {fileID: 3965996338541908371, guid: cd0942d37443142a6a464d22e6d214f8, type: 3}
+  - label: Kitchen SinkBase 01
+    category: 08_Kitchen
+    prefab: {fileID: 4087553345036700923, guid: 01e12d1e3be414a11b4187ed8d5fbdd3, type: 3}
+  - label: Kitchen Splashback 01
+    category: 08_Kitchen
+    prefab: {fileID: 2072134420760415133, guid: 44508ca24522d4c9dbf4431b3a37c0a6, type: 3}
+  - label: Kitchen Tall 01
+    category: 08_Kitchen
+    prefab: {fileID: 7639006614361165064, guid: 8ef5a7b53d5894071b49240959d60b54, type: 3}
+  - label: Kitchen Tap 01
+    category: 08_Kitchen
+    prefab: {fileID: 4460118235482642285, guid: 4f038f1c3767e4228a62d4393f8558fa, type: 3}
+  - label: Kitchen Wall 01
+    category: 08_Kitchen
+    prefab: {fileID: 7904708905795608736, guid: b054a3723d1cd4c9dbe73c1d731e2c04, type: 3}
+  - label: Kitchen Worktop 01
+    category: 08_Kitchen
+    prefab: {fileID: 1056717366346231313, guid: 44b26eccd19184ca0a45ed2c59ec41cd, type: 3}
+  - label: Appl ChestFreezer 01
+    category: 09_Appliances
+    prefab: {fileID: 1744060862386469525, guid: 7cdb0d4d34c4745eb984fd8daa78a3d3, type: 3}
+  - label: Appl Dishwasher 01
+    category: 09_Appliances
+    prefab: {fileID: 393124046177475141, guid: ededc5caee7884fe699d6bdf94a97ad7, type: 3}
+  - label: Appl Dryer 01
+    category: 09_Appliances
+    prefab: {fileID: 3350282259245195744, guid: 9b985b06aa47c44feb05bd0eccfd0940, type: 3}
+  - label: Appl Fridge 01
+    category: 09_Appliances
+    prefab: {fileID: 5056352300103945772, guid: 6ee29b67df2a1492c9a34eccde68c710, type: 3}
+  - label: Appl Hob 01
+    category: 09_Appliances
+    prefab: {fileID: 2150077310652676046, guid: a15947d899f60469c8422114dab0c23c, type: 3}
+  - label: Appl Hood 01
+    category: 09_Appliances
+    prefab: {fileID: 766742494800124741, guid: 0b497abcb10df43b4a98579e1ae24820, type: 3}
+  - label: Appl Oven 01
+    category: 09_Appliances
+    prefab: {fileID: 613232393511199226, guid: 56ec42c7a9ace4b6ebdb9033e9ced7c3, type: 3}
+  - label: Appl Toaster 01
+    category: 09_Appliances
+    prefab: {fileID: 231768024054764098, guid: 86d1c74d374f04977ae7a79dc0bfd926, type: 3}
+  - label: Appl Washer 01
+    category: 09_Appliances
+    prefab: {fileID: 87130246431960300, guid: 58a83dc863f3945dab4cd7d84b37691d, type: 3}
+  - label: Ware Board 01
+    category: 10_Kitchenware
+    prefab: {fileID: 8704960686411579477, guid: 762161096a3c34e4c903566f18c84ac0, type: 3}
+  - label: Ware CakeTin 01
+    category: 10_Kitchenware
+    prefab: {fileID: 6443543511867530205, guid: df80ad861d8c0466493a1e664add79af, type: 3}
+  - label: Ware Canister 01
+    category: 10_Kitchenware
+    prefab: {fileID: 7566473609101405315, guid: db463eb651f604e3fae2fb34ee933945, type: 3}
+  - label: Ware Colander 01
+    category: 10_Kitchenware
+    prefab: {fileID: 6638486620417582282, guid: 3c2be92b18f9c48c5aca0cfd10199682, type: 3}
+  - label: Ware CutleryPot 01
+    category: 10_Kitchenware
+    prefab: {fileID: 3986781334786652928, guid: 143f960aced22496e851df43ef74ca8d, type: 3}
+  - label: Ware Fork 01
+    category: 10_Kitchenware
+    prefab: {fileID: 6141751642607287786, guid: f1d28887fcc3a455a98218f2bdfc4911, type: 3}
+  - label: Ware Kettle 01
+    category: 10_Kitchenware
+    prefab: {fileID: 8063306271088215310, guid: fee98976482f0449fa8397dd011958ad, type: 3}
+  - label: Ware KnifeBlock 01
+    category: 10_Kitchenware
+    prefab: {fileID: 1805539338863381313, guid: 1ed394a26ef424ac780fb3b6a5edc758, type: 3}
+  - label: Ware Mug 01
+    category: 10_Kitchenware
+    prefab: {fileID: 6165424652598850732, guid: 3cf1b37f0b6224b50b43725609720fad, type: 3}
+  - label: Ware OilBottle 01
+    category: 10_Kitchenware
+    prefab: {fileID: 9025532381919365942, guid: e37ccc9694bb746fa930fe1ef10d4cf6, type: 3}
+  - label: Ware PlateDinner 01
+    category: 10_Kitchenware
+    prefab: {fileID: 3487818336199553171, guid: 3fe540ada25b743eabec09dc78e7a5cc, type: 3}
+  - label: Ware SaladBowl 01
+    category: 10_Kitchenware
+    prefab: {fileID: 2285200334491134467, guid: 589106920066a41978dc2dab5758b88f, type: 3}
+  - label: Ware Saucepan 01
+    category: 10_Kitchenware
+    prefab: {fileID: 6181391469866614397, guid: d1b07213e44644d3eb2fea2cfbb189aa, type: 3}
+  - label: Ware SpiceJar 01
+    category: 10_Kitchenware
+    prefab: {fileID: 4534484141271482962, guid: c1e8a6166d8864cc4a9a406b698c8889, type: 3}
+  - label: Ware SpiceRack 01
+    category: 10_Kitchenware
+    prefab: {fileID: 2318957292355803803, guid: d5ee25df2e9de457cb463ae01221c4fe, type: 3}
+  - label: Ware StorageJar 01
+    category: 10_Kitchenware
+    prefab: {fileID: 5030823998510001080, guid: d9b34f65ba5fa42f596b1b37d9935134, type: 3}
+  - label: Ware Whisk 01
+    category: 10_Kitchenware
+    prefab: {fileID: 7076365233925624425, guid: e4f726fa89af7459d97b05cefe529d99, type: 3}
+  - label: Ware WineGlass 01
+    category: 10_Kitchenware
+    prefab: {fileID: 7068488284357018747, guid: f98107814f487418ab6041e60bcb9e98, type: 3}
+  - label: Food Carrot 01
+    category: 11_Food
+    prefab: {fileID: 6647283628377562877, guid: f2cc76cf687de4eb0b507ea523e010e3, type: 3}
+  - label: Food CerealBox 01
+    category: 11_Food
+    prefab: {fileID: 2887867103136381926, guid: 1d5120125068a4899bbe038d92213daf, type: 3}
+  - label: Food Jar 01
+    category: 11_Food
+    prefab: {fileID: 271261720903081021, guid: a5fa127a3fe854a6993b578b043bef82, type: 3}
+  - label: Food Lettuce 01
+    category: 11_Food
+    prefab: {fileID: 1314527696851335004, guid: a5f6b34441e6848f6828edb07a6a32ef, type: 3}
+  - label: Food Onion 01
+    category: 11_Food
+    prefab: {fileID: 6435561035528207699, guid: 04c5f7dbd457e4db09a9a7e995d59e8f, type: 3}
+  - label: Food PastaPacket 01
+    category: 11_Food
+    prefab: {fileID: 3107980962823834062, guid: ad14b016c838e4fb8ba56299ba1554c2, type: 3}
+  - label: Food TomatoVine 01
+    category: 11_Food
+    prefab: {fileID: 2737942833086628592, guid: b2344769215be434cbb6ec35496b7ca1, type: 3}
+  - label: Bath Basin 01
+    category: 12_Bathroom
+    prefab: {fileID: 5362483160150663328, guid: 59941ff3a53a941899279cb7717c2007, type: 3}
+  - label: Bath Bin 01
+    category: 12_Bathroom
+    prefab: {fileID: 7122255340062008996, guid: f16db56ac5bd2485c86b985ff7889418, type: 3}
+  - label: Bath Brush 01
+    category: 12_Bathroom
+    prefab: {fileID: 3859498504982859955, guid: 67d654c2607f542be9322b26b7007a1f, type: 3}
+  - label: Bath Dispenser 01
+    category: 12_Bathroom
+    prefab: {fileID: 1603512073485208990, guid: fa91e09f48e9c407c81931500759dd69, type: 3}
+  - label: Bath Mirror 01
+    category: 12_Bathroom
+    prefab: {fileID: 2666982347244445222, guid: 588b28a5fcda44446929231f6aba2e5a, type: 3}
+  - label: Bath Mug 01
+    category: 12_Bathroom
+    prefab: {fileID: 6442230734678455840, guid: e1f99965733bb4b8caf9d6233acd70d2, type: 3}
+  - label: Bath RollHolder 01
+    category: 12_Bathroom
+    prefab: {fileID: 8930766565876150723, guid: f6daad9069a804c839e7e06bba55401f, type: 3}
+  - label: Bath Shelf 01
+    category: 12_Bathroom
+    prefab: {fileID: 186690351292175189, guid: 898b2a736b94f4c23ab7d989020e9e43, type: 3}
+  - label: Bath ShowerHead 01
+    category: 12_Bathroom
+    prefab: {fileID: 7213947556727948197, guid: 5d4496f96cea54e0c936b5f30728cd8f, type: 3}
+  - label: Bath Toilet 01
+    category: 12_Bathroom
+    prefab: {fileID: 5708902619820205403, guid: b34b7cb1af69a48ee9819e6b7f194ea4, type: 3}
+  - label: Bath Towel 01
+    category: 12_Bathroom
+    prefab: {fileID: 4716084230653450327, guid: 177b0f24ade38419ab0e534ff84573b7, type: 3}
+  - label: Bath Tub 01
+    category: 12_Bathroom
+    prefab: {fileID: 6821758415487520725, guid: 40f5e58c2d0bc42ec84aee702264f1c0, type: 3}
+  - label: Bath Vanity 01
+    category: 12_Bathroom
+    prefab: {fileID: 8289530450102630692, guid: 9f34409ba91a648bb9b5df84074f4673, type: 3}
+  - label: Light Candle 01
+    category: 13_Lighting
+    prefab: {fileID: 3204050521834985451, guid: 060c8215a8d56455d98bcd680c4f9cc7, type: 3}
+  - label: Light Candle 02
+    category: 13_Lighting
+    prefab: {fileID: 6441763594761555002, guid: fd093be24717c411c9e58d25adede592, type: 3}
+  - label: Light Chandelier 01
+    category: 13_Lighting
+    prefab: {fileID: 3116978679763905743, guid: 7c62f096fbdee4acdb6ef6c996538f0b, type: 3}
+  - label: Light Cluster 01
+    category: 13_Lighting
+    prefab: {fileID: 240818248580669226, guid: 8021a6c7a181e46c28f06c699849819c, type: 3}
+  - label: Light Desk 01
+    category: 13_Lighting
+    prefab: {fileID: 5851054135228052824, guid: 15030ac53f55243f1973f2c0a780fba7, type: 3}
+  - label: Light Festoon 01
+    category: 13_Lighting
+    prefab: {fileID: 4694764545921238103, guid: 90a7f206886954e29aec1c4af92f065f, type: 3}
+  - label: Light Floor 01
+    category: 13_Lighting
+    prefab: {fileID: 839256726579032871, guid: ca51dc24640204fdf98326ddd0277579, type: 3}
+  - label: Light Floor 02
+    category: 13_Lighting
+    prefab: {fileID: 7963431190072837158, guid: 00a8c4992cf4046889b95187d1cf34f4, type: 3}
+  - label: Light Floor 03
+    category: 13_Lighting
+    prefab: {fileID: 8415070122375646385, guid: e7180e94f9fbc44bab05dab1844ebd06, type: 3}
+  - label: Light Floor 04
+    category: 13_Lighting
+    prefab: {fileID: 2850898456743191900, guid: 48c17cc6f238e462abeb3a4c901fe22a, type: 3}
+  - label: Light Flush 01
+    category: 13_Lighting
+    prefab: {fileID: 1290269711567869206, guid: 90f2d3d91960d495292ff187e0a8ae3e, type: 3}
+  - label: Light Lantern 01
+    category: 13_Lighting
+    prefab: {fileID: 5218058797730142713, guid: d7d987e7590ca4c099d595be1e55c95d, type: 3}
+  - label: Light Pendant 01
+    category: 13_Lighting
+    prefab: {fileID: 5020539659014721271, guid: 7eb455cdd8f9a4e3085ef44bab42d58c, type: 3}
+  - label: Light Pendant 02
+    category: 13_Lighting
+    prefab: {fileID: 2488149593354633792, guid: beffa6342e27544649130ce94f3437f3, type: 3}
+  - label: Light Sconce 01
+    category: 13_Lighting
+    prefab: {fileID: 1778573126577146216, guid: 34bf7a0b769e1418395eae908b5f6521, type: 3}
+  - label: Light Spot 01
+    category: 13_Lighting
+    prefab: {fileID: 3940412365923855411, guid: bb5c1f9143b87451ca06c87d62ded162, type: 3}
+  - label: Light Table 01
+    category: 13_Lighting
+    prefab: {fileID: 132990998510713462, guid: 14ab16c09eadd4e20aed32cd27881231, type: 3}
+  - label: Light Track 01
+    category: 13_Lighting
+    prefab: {fileID: 4180225941937587408, guid: 6c97a54befac24405b25a180fcccfbd2, type: 3}
+  - label: Decor Basket 01
+    category: 14_Decor
+    prefab: {fileID: 8258687072068709696, guid: e45cda0f2cd0049ab93b20626ad6f32f, type: 3}
+  - label: Decor Book 01
+    category: 14_Decor
+    prefab: {fileID: 286613181116457859, guid: b6f4f4b7417a647029b6cf36a2746aa2, type: 3}
+  - label: Decor BookRow 01
+    category: 14_Decor
+    prefab: {fileID: 1561959940641494460, guid: 4302ef44177624862baa12d97fe9ce86, type: 3}
+  - label: Decor BookRow 02
+    category: 14_Decor
+    prefab: {fileID: 6313818799718745867, guid: 12b4cac2994c5495b8050a1c12299a29, type: 3}
+  - label: Decor BookRow 03
+    category: 14_Decor
+    prefab: {fileID: 5910893486026188185, guid: 6827eac5e8d2a4aaf977d2615af2578c, type: 3}
+  - label: Decor BookStack 01
+    category: 14_Decor
+    prefab: {fileID: 7148495793635440198, guid: 0fe14a16614ea48bd908720ef1ad4770, type: 3}
+  - label: Decor Bowl 01
+    category: 14_Decor
+    prefab: {fileID: 9114826012939795014, guid: 857dc08fb648541ee8c420c3c3a79749, type: 3}
+  - label: Decor CandleSet 01
+    category: 14_Decor
+    prefab: {fileID: 5748288522279285075, guid: 8634190662eef4d01bc3cc0b02fa95d1, type: 3}
+  - label: Decor CoatRack 01
+    category: 14_Decor
+    prefab: {fileID: 4097330964642529979, guid: a16f1839c2e1f4886a4402cd3b166204, type: 3}
+  - label: Decor Doormat 01
+    category: 14_Decor
+    prefab: {fileID: 8250103804268682101, guid: e68aaa28eed8e46e2b500490107d787a, type: 3}
+  - label: Decor Globe 01
+    category: 14_Decor
+    prefab: {fileID: 2872705220756675821, guid: d63dfdb71e1e449b3be9d5d51780d5f7, type: 3}
+  - label: Decor HookRail 01
+    category: 14_Decor
+    prefab: {fileID: 7971139886465976696, guid: c3a01916966ff418f98dfbb8e1bdbba2, type: 3}
+  - label: Decor Lantern 01
+    category: 14_Decor
+    prefab: {fileID: 4550240986342041243, guid: 07e18796f3224416b9746bf00ff4c81c, type: 3}
+  - label: Decor Magazine 01
+    category: 14_Decor
+    prefab: {fileID: 140042847517111198, guid: 2243a6fc5d3bd45c4960f450d79018e2, type: 3}
+  - label: Decor Mirror 01
+    category: 14_Decor
+    prefab: {fileID: 3087940751209790035, guid: a692a08a34e904442b6d9cecf444f5c9, type: 3}
+  - label: Decor PhotoFrame 01
+    category: 14_Decor
+    prefab: {fileID: 3773187789458769841, guid: 7be49da4ddcf243f98651e015639f493, type: 3}
+  - label: Decor Picture 01
+    category: 14_Decor
+    prefab: {fileID: 6515480965322149005, guid: aaea9f8fb9ddc449daea5ca4d1f76b7e, type: 3}
+  - label: Decor Picture 02
+    category: 14_Decor
+    prefab: {fileID: 777084632959764352, guid: 2dad6ff7f24a7434b90bafbb8434be7d, type: 3}
+  - label: Decor Picture 03
+    category: 14_Decor
+    prefab: {fileID: 7626022282009644316, guid: 49e0601498ea9499f911f5ccaca43216, type: 3}
+  - label: Decor Picture 04
+    category: 14_Decor
+    prefab: {fileID: 376875812188599939, guid: 28dc2a6c1e8e54e4e85ff2f08ca94c87, type: 3}
+  - label: Decor Picture 05
+    category: 14_Decor
+    prefab: {fileID: 3611574754560359681, guid: 22ab19b7ae4c949fd9452e9e0c44694a, type: 3}
+  - label: Decor PictureSet 01
+    category: 14_Decor
+    prefab: {fileID: 4780890739004470521, guid: cf2e54c9af2ab421e92fea0c0cbc48bb, type: 3}
+  - label: Decor PictureSet 02
+    category: 14_Decor
+    prefab: {fileID: 4070368635958000664, guid: 78f0e7b737cd144f6b61d25508afd3c3, type: 3}
+  - label: Decor Records 01
+    category: 14_Decor
+    prefab: {fileID: 5927103227392962161, guid: ef7e98b38fb5a48f292cc23e577a8dcf, type: 3}
+  - label: Decor Tray 01
+    category: 14_Decor
+    prefab: {fileID: 3576604810329103862, guid: 4242bd8edd99b4ff982f2e65c18af90c, type: 3}
+  - label: Decor Trophy 01
+    category: 14_Decor
+    prefab: {fileID: 5923786560486567258, guid: 72c5077cc2aa240039ff179e748add16, type: 3}
+  - label: Decor UmbrellaStand 01
+    category: 14_Decor
+    prefab: {fileID: 437441524868857871, guid: 129845be68caf4a63a15ad543c29d74c, type: 3}
+  - label: Decor Vase 01
+    category: 14_Decor
+    prefab: {fileID: 2740246205382884599, guid: 210dce25f3be7473081802ac3558d7b5, type: 3}
+  - label: Decor WallClock 01
+    category: 14_Decor
+    prefab: {fileID: 5176682075892231350, guid: ba0e9ee4a04e24e4ca76b4af63fc08a5, type: 3}
+  - label: Decor WallShelf 01
+    category: 14_Decor
+    prefab: {fileID: 7166890526330118883, guid: 7a19f4c3ee06e4d938fd20bbd725b6a3, type: 3}
+  - label: Plant Cactus 01
+    category: 15_Plants
+    prefab: {fileID: 7194518566624097541, guid: ad148fc1932494b77824882c6efc50f8, type: 3}
+  - label: Plant FiddleLeaf 01
+    category: 15_Plants
+    prefab: {fileID: 9136475578121053075, guid: 137d41846681d40e2a0f8d8ef78dcd57, type: 3}
+  - label: Plant Flowers 01
+    category: 15_Plants
+    prefab: {fileID: 4642322655030321209, guid: 0d0aadc287910466ab4aefc852f98a77, type: 3}
+  - label: Plant Herb 01
+    category: 15_Plants
+    prefab: {fileID: 8370245670029847639, guid: 22d02b194919a4eba8c09bac8c393436, type: 3}
+  - label: Plant Ivy 01
+    category: 15_Plants
+    prefab: {fileID: 215334477297483, guid: f828acd2990cf4fe1a1a30bbdf6e036d, type: 3}
+  - label: Plant Monstera 01
+    category: 15_Plants
+    prefab: {fileID: 3034178324449124624, guid: 58772c65d08e64ad39fe07ae86c5018c, type: 3}
+  - label: Plant RubberPlant 01
+    category: 15_Plants
+    prefab: {fileID: 6913945020598675217, guid: 97f707f1be8e34eca91d23aad3642a85, type: 3}
+  - label: Plant SnakePlant 01
+    category: 15_Plants
+    prefab: {fileID: 8001218866011663463, guid: d85125b3585b24da1a14a00316e96124, type: 3}
+  - label: Plant Succulent 01
+    category: 15_Plants
+    prefab: {fileID: 8098680097479328787, guid: 3d34a994d14e1497bb5fa1e1bae1aedf, type: 3}
+  - label: Text BathMat 01
+    category: 16_Textiles
+    prefab: {fileID: 7432251213245244841, guid: 9fc89315ff71c4408a79dc751732feb8, type: 3}
+  - label: Text Curtain 01
+    category: 16_Textiles
+    prefab: {fileID: 5519710428571116044, guid: bf1f8fef93889463caed7de16845a546, type: 3}
+  - label: Text Cushion 01
+    category: 16_Textiles
+    prefab: {fileID: 7227436817280750866, guid: 715fd84a4bc4b4acea12e6d73c44d49d, type: 3}
+  - label: Text Cushion 02
+    category: 16_Textiles
+    prefab: {fileID: 6378166578283149287, guid: 244148764297842f4896d58e94499273, type: 3}
+  - label: Text Cushion 03
+    category: 16_Textiles
+    prefab: {fileID: 4691693984214783920, guid: 9ea4a73d31f8d4fccb010baa2a1a8cc6, type: 3}
+  - label: Text CushionLumbar 01
+    category: 16_Textiles
+    prefab: {fileID: 8635854866934384704, guid: f34d59c1709fe4be6b3a18444d2aecdf, type: 3}
+  - label: Text RugRect 01
+    category: 16_Textiles
+    prefab: {fileID: 8975055157518868438, guid: 5dbe4d1a6d0174bf5983351f257fa35c, type: 3}
+  - label: Text RugRunner 01
+    category: 16_Textiles
+    prefab: {fileID: 7163590310916045024, guid: eccaeb1afd9e641e8974d0be5bfaa4f4, type: 3}
+  - label: Text TeaTowelFolded 01
+    category: 16_Textiles
+    prefab: {fileID: 5018313888738563941, guid: 0519bf2480fe2437d8d93d70a1803834, type: 3}
+  - label: Text Throw 01
+    category: 16_Textiles
+    prefab: {fileID: 6912036078660060192, guid: 24cb768edb1f345b38a3b8f3de681be8, type: 3}
+  - label: Tech Keyboard 01
+    category: 17_Electronics
+    prefab: {fileID: 5636284961773791557, guid: 66fc04f592b98480b91c72b25a50c738, type: 3}
+  - label: Tech MonitorWide 01
+    category: 17_Electronics
+    prefab: {fileID: 5331095687282285707, guid: 598422424ce564c96a1972ee9c886781, type: 3}
+  - label: Tech Mouse 01
+    category: 17_Electronics
+    prefab: {fileID: 573172612019058635, guid: bd5a6f17f142449a38efae14ab774da2, type: 3}
+  - label: Tech PcTower 01
+    category: 17_Electronics
+    prefab: {fileID: 7183897026016543241, guid: 175bd9a42adf6455aa5b575ccf9cec7d, type: 3}
+  - label: Tech Printer 01
+    category: 17_Electronics
+    prefab: {fileID: 8498866776783827918, guid: 662a76e1d10424dff834f435b90c63f8, type: 3}
+  - label: Kids BeanBag 01
+    category: 18_Kids
+    prefab: {fileID: 2476285136409914723, guid: 416938cb6624d4ecaa14601995b91d2f, type: 3}
+  - label: Kids Bed 01
+    category: 18_Kids
+    prefab: {fileID: 1749269129761410164, guid: f90e68c5693624de5bd84df217318fb6, type: 3}
+  - label: Kids Blocks 01
+    category: 18_Kids
+    prefab: {fileID: 7609644302494347769, guid: 8f2b503ca70554bb4863dde18ea13cc1, type: 3}
+  - label: Kids Bunny 01
+    category: 18_Kids
+    prefab: {fileID: 3297585302668262723, guid: 74c0efe80494747bbb617410a872ad60, type: 3}
+  - label: Kids Bunting 01
+    category: 18_Kids
+    prefab: {fileID: 1235236382663381583, guid: df264da9e5f104a22ae35dea6e18e72d, type: 3}
+  - label: Kids Car 01
+    category: 18_Kids
+    prefab: {fileID: 4106584031390387343, guid: 9eca4045f622f4294aa17b35523b71d3, type: 3}
+  - label: Kids Chair 01
+    category: 18_Kids
+    prefab: {fileID: 7882124617790814564, guid: 980c0e556c3f14ea0b839ad66c70807c, type: 3}
+  - label: Kids Chest 01
+    category: 18_Kids
+    prefab: {fileID: 5800075998211106384, guid: e61fee129c21a4e158f41e004f90e643, type: 3}
+  - label: Kids Cloud 01
+    category: 18_Kids
+    prefab: {fileID: 8089220719012247775, guid: 69f48fe1a8dc244f5bdbec96cb0b1f5a, type: 3}
+  - label: Kids DollHouse 01
+    category: 18_Kids
+    prefab: {fileID: 8600614043111920876, guid: 93b4253f796a941f08b608476cd7c4da, type: 3}
+  - label: Kids GrowthChart 01
+    category: 18_Kids
+    prefab: {fileID: 1221741130159392791, guid: 1f9e16818535040639d7bdfc05f86f89, type: 3}
+  - label: Kids RockingHorse 01
+    category: 18_Kids
+    prefab: {fileID: 4688648165218698687, guid: 946194dfdb1c3420eb89d6deca3c3c72, type: 3}
+  - label: Kids Rug 01
+    category: 18_Kids
+    prefab: {fileID: 332926437002613516, guid: ea546ff44eae44e6a8fc5d969369852a, type: 3}
+  - label: Kids Scooter 01
+    category: 18_Kids
+    prefab: {fileID: 2316162467528217812, guid: 4ee6f40984c5e4cea86c7f0da8e8b94b, type: 3}
+  - label: Kids StarCushion 01
+    category: 18_Kids
+    prefab: {fileID: 3791014763617158870, guid: f28cc67f4fc304ef485101ad2b7f4152, type: 3}
+  - label: Kids Table 01
+    category: 18_Kids
+    prefab: {fileID: 5815234646837617845, guid: 6be5d5b05564f4b41a5dc7c3a24103a4, type: 3}
+  - label: Kids Teddy 01
+    category: 18_Kids
+    prefab: {fileID: 1578729257582445501, guid: 6315c6a25a2534b5f8016f0048e19ff7, type: 3}
+  - label: Kids ToyBox 01
+    category: 18_Kids
+    prefab: {fileID: 2838936554106211377, guid: c3e8e1dcec7a740e5978a9c78b00b971, type: 3}
+  - label: Kids Train 01
+    category: 18_Kids
+    prefab: {fileID: 7365280046693570108, guid: d54ccf0e9444444bb882e844f374b761, type: 3}
+  - label: Kids Truck 01
+    category: 18_Kids
+    prefab: {fileID: 6698185444499742887, guid: 838983ee971294cc09f44b2a5bcd4dd4, type: 3}
+  - label: Kids Wagon 01
+    category: 18_Kids
+    prefab: {fileID: 2528507458754009216, guid: d355d3f6f4c4945f29deb52db50e7bb3, type: 3}
+  - label: Kids WallLetters 01
+    category: 18_Kids
+    prefab: {fileID: 3734691920586540622, guid: 8cb466e94c3fc4ad69ab95bc1ab2a5a2, type: 3}
+  - label: Kids WallShelf 01
+    category: 18_Kids
+    prefab: {fileID: 5903773704472831377, guid: 9881f8fbdee9242479c168992eece53e, type: 3}
+  - label: Kids Wardrobe 01
+    category: 18_Kids
+    prefab: {fileID: 4032343735357809858, guid: d4139710f66a4489a8cfc60601c7ca66, type: 3}
+  - label: Office BinderRow 01
+    category: 19_Office
+    prefab: {fileID: 5706925841949119385, guid: 8eadaf3bd6c884084be16e1ee7087d51, type: 3}
+  - label: Office ChairTask 01
+    category: 19_Office
+    prefab: {fileID: 842290793388794140, guid: 832321541c20d42ccb17434ab73cea84, type: 3}
+  - label: Office CoatStand 01
+    category: 19_Office
+    prefab: {fileID: 8032069475826832832, guid: 9b98f5ea1b79f4a738ec0f3b66d3d3bd, type: 3}
+  - label: Office Desk 01
+    category: 19_Office
+    prefab: {fileID: 4694647106362745161, guid: 267bc948953dc4fb5a31fa4879e493e0, type: 3}
+  - label: Office DocumentTray 01
+    category: 19_Office
+    prefab: {fileID: 3682507727736803589, guid: 67afbcaf914ee405a90c1f50e959283c, type: 3}
+  - label: Office FileBox 01
+    category: 19_Office
+    prefab: {fileID: 7743322502622964456, guid: 8a02a3ac9355945c8996e4c5fe19289d, type: 3}
+  - label: Office FileCabinet 01
+    category: 19_Office
+    prefab: {fileID: 192068118766607535, guid: f8ffcd762816b468b91f157403c24e6d, type: 3}
+  - label: Office PaperStack 01
+    category: 19_Office
+    prefab: {fileID: 3731041315021180049, guid: 0c78848960bd343fcb995ea401d9ff4a, type: 3}
+  - label: Office Pedestal 01
+    category: 19_Office
+    prefab: {fileID: 3531290282995063452, guid: 63fb5e63dccf54466a54d097627ff2b8, type: 3}
+  - label: Office PenPot 01
+    category: 19_Office
+    prefab: {fileID: 3964684090539026661, guid: 0138202dabb0b4f8190312d74f44a13d, type: 3}
+  - label: Office Pinboard 01
+    category: 19_Office
+    prefab: {fileID: 5995685757865569640, guid: faadae46065044b91aecea98914c6336, type: 3}
+  - label: Office Stapler 01
+    category: 19_Office
+    prefab: {fileID: 5632383465056079461, guid: 7b585c124e1ee4dccb4ce55a8fe514a2, type: 3}
+  - label: Office Wastebasket 01
+    category: 19_Office
+    prefab: {fileID: 5327112334809367851, guid: 6061cf8db99464b1497dc0285a2369eb, type: 3}
+  - label: Util Airer 01
+    category: 20_Utility
+    prefab: {fileID: 8931139912209429883, guid: d0208369e237e415986bc85b86b12351, type: 3}
+  - label: Util Bin 01
+    category: 20_Utility
+    prefab: {fileID: 7864094852901851981, guid: 92c0217ff5c9f43ac89eaa446af12d51, type: 3}
+  - label: Util Boiler 01
+    category: 20_Utility
+    prefab: {fileID: 855742961373161993, guid: c19e4df8a31864c7a8be82ebaa898e95, type: 3}
+  - label: Util Broom 01
+    category: 20_Utility
+    prefab: {fileID: 3167061180921256347, guid: eba5f1f89f640451eb26ef2b23a17074, type: 3}
+  - label: Util Bucket 01
+    category: 20_Utility
+    prefab: {fileID: 5140579402630932408, guid: a00dc614dd9c84d0e9a6410493d1d65e, type: 3}
+  - label: Util CeilingFan 01
+    category: 20_Utility
+    prefab: {fileID: 313137496411098413, guid: 0224a1555c621448cb220ac0dc045da0, type: 3}
+  - label: Util ColumnRad 01
+    category: 20_Utility
+    prefab: {fileID: 4239740260657536715, guid: cdb3cb879dfca405db41d6b4a514d384, type: 3}
+  - label: Util ConsumerUnit 01
+    category: 20_Utility
+    prefab: {fileID: 8752738351675882724, guid: a824d7d6b41d6468284029f43cad12f6, type: 3}
+  - label: Util Crate 01
+    category: 20_Utility
+    prefab: {fileID: 2429729930383320183, guid: ad631b027651d4849b192fead93ac553, type: 3}
+  - label: Util Cylinder 01
+    category: 20_Utility
+    prefab: {fileID: 4807004664159270180, guid: d0c6e586dd69d47f3a683119910d6d89, type: 3}
+  - label: Util Dustpan 01
+    category: 20_Utility
+    prefab: {fileID: 6532942882431866249, guid: f7eddaf74025c439491f57c80ee4ee82, type: 3}
+  - label: Util Extinguisher 01
+    category: 20_Utility
+    prefab: {fileID: 9023831098455838589, guid: 236ef3bc7904248469d6600a767b182c, type: 3}
+  - label: Util ExtractFan 01
+    category: 20_Utility
+    prefab: {fileID: 7661941638574175830, guid: afdd48a0631234a6194178db7dec4548, type: 3}
+  - label: Util FirstAid 01
+    category: 20_Utility
+    prefab: {fileID: 1219545079745605101, guid: ad3b30381e23b4053a505f1c81eaea48, type: 3}
+  - label: Util Hamper 01
+    category: 20_Utility
+    prefab: {fileID: 9132943307271748318, guid: 4bf446f50e8eb432e80a1c90b3b70fa2, type: 3}
+  - label: Util Iron 01
+    category: 20_Utility
+    prefab: {fileID: 1711213893877098359, guid: e608c297a3aca41f9ae3059f4208e77c, type: 3}
+  - label: Util IronBoard 01
+    category: 20_Utility
+    prefab: {fileID: 5283876003397638595, guid: 1826e58c1112d4191ac4f2e608d57b76, type: 3}
+  - label: Util KeyBox 01
+    category: 20_Utility
+    prefab: {fileID: 8826397908072360018, guid: e59103b13abf54204823bbb46622a35c, type: 3}
+  - label: Util Ladder 01
+    category: 20_Utility
+    prefab: {fileID: 2021362340509845291, guid: 8d29abda35a154ad6985eb77820bdd48, type: 3}
+  - label: Util LetterRack 01
+    category: 20_Utility
+    prefab: {fileID: 4835444266653270103, guid: 1d3ad3ce70efa42b1be53c8fbc8fa943, type: 3}
+  - label: Util LitterTray 01
+    category: 20_Utility
+    prefab: {fileID: 4246159036870295638, guid: 4bbf52a10be9741f197a43635e6e83e5, type: 3}
+  - label: Util MeterBox 01
+    category: 20_Utility
+    prefab: {fileID: 8106630447707471905, guid: 361edc29b430846abb1d1510d474891f, type: 3}
+  - label: Util Mop 01
+    category: 20_Utility
+    prefab: {fileID: 5246326664546339865, guid: 7c9c2bfc295a54a7c961baaaf073649f, type: 3}
+  - label: Util PetBed 01
+    category: 20_Utility
+    prefab: {fileID: 1752792483040052156, guid: 70f58fe778c7a4807bb13de1d2deeda7, type: 3}
+  - label: Util PetBowl 01
+    category: 20_Utility
+    prefab: {fileID: 5776998271260365962, guid: 17f074e9e0c1b4828a2c1a059a7c32b2, type: 3}
+  - label: Util ShelfRack 01
+    category: 20_Utility
+    prefab: {fileID: 1323826825735821670, guid: d35529cf941674258a729db35dc9fdd6, type: 3}
+  - label: Util StepStool 01
+    category: 20_Utility
+    prefab: {fileID: 7170980804011625708, guid: 1534ba8754a08460d9bdb7cf145dd409, type: 3}
+  - label: Util Toolbox 01
+    category: 20_Utility
+    prefab: {fileID: 7076667655602798945, guid: 6252c2ba7d79847cdb739cceb9a8a70b, type: 3}
+  - label: Util Vacuum 01
+    category: 20_Utility
+    prefab: {fileID: 1223604828878332308, guid: 49a29489a78284ac4bef2d37e5548f17, type: 3}
+  - label: Util Workbench 01
+    category: 20_Utility
+    prefab: {fileID: 5970064072457405312, guid: af952ac31cb174055bec2042907dc036, type: 3}
+  - label: Fire Logs 01
+    category: 21_Fireplace
+    prefab: {fileID: 610404305295399145, guid: 2bed2401a48264c348d092b2176f34b6, type: 3}
+  - label: Fire Surround 01
+    category: 21_Fireplace
+    prefab: {fileID: 6944185435148808849, guid: ce78a8cda7be743f899a3a03f429baf8, type: 3}
+  - label: Floor BlockAsh 01
+    category: 22_Flooring
+    prefab: {fileID: 7439273597746482617, guid: 85f6a24d8893942918e22b90737ac00f, type: 3}
+  - label: Floor BlockDark 01
+    category: 22_Flooring
+    prefab: {fileID: 1395878185269761133, guid: dc10b9a8d3aad4d2984772e2349a7c17, type: 3}
+  - label: Floor ParquetDark 01
+    category: 22_Flooring
+    prefab: {fileID: 5668448788359121201, guid: ce23d510f06c5435490776b34c591cc4, type: 3}
+  - label: Floor ParquetOak 01
+    category: 22_Flooring
+    prefab: {fileID: 8285176486485635347, guid: 66f77a3adb51444858e33ab3a587f983, type: 3}
+  - label: Floor ParquetOak 02
+    category: 22_Flooring
+    prefab: {fileID: 326162623908773651, guid: c33e49c6ea994443bb4faa323ab67f88, type: 3}
+  - label: Floor ParquetOak 03
+    category: 22_Flooring
+    prefab: {fileID: 2742115676912558494, guid: b6609acd8219c485eafdf9fbd4f3e9cf, type: 3}
+  - label: Floor PlankLight 01
+    category: 22_Flooring
+    prefab: {fileID: 210446214483085169, guid: 362a187af99e04d3480c0737940a8462, type: 3}
+  - label: Floor PlankLight 03
+    category: 22_Flooring
+    prefab: {fileID: 8460580496782989107, guid: a7d40b2ded49e451ba984b4c2cf9c428, type: 3}
+  - label: Floor PlankOak 01
+    category: 22_Flooring
+    prefab: {fileID: 7005298591552378415, guid: 3fa59bcf519d8421089da2f27456f0bd, type: 3}
+  - label: Floor PlankOak 03
+    category: 22_Flooring
+    prefab: {fileID: 3652543680728795635, guid: 55deeb98afa5b42ab9096d396bff4523, type: 3}
