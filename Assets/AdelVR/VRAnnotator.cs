@@ -14,12 +14,12 @@ using UnityEngine.XR;
 /// </summary>
 public sealed class VRAnnotator : MonoBehaviour
 {
-    public float pointThreshold = 0.08f;   // trigger amount that shows the pointer
+    public float pointThreshold = 0.02f;   // trigger amount that shows the pointer (lightest touch)
     public float drawThreshold = 0.6f;     // trigger amount that draws
     public float maxDistance = 15f;
     public float lineWidth = 0.012f;
     public Color lineColor = new Color(1f, 0.25f, 0.42f);
-    public Color pointerColor = new Color(0.36f, 0.89f, 0.66f);
+    public Color pointerColor = new Color(1f, 0.55f, 0.68f);       // laser: lighter shade of the line colour
 
     /// <summary>When true, the controller is not read; call Tick() yourself (used by tests).</summary>
     public bool externalInput;
@@ -58,19 +58,18 @@ public sealed class VRAnnotator : MonoBehaviour
         lineMaterial = new Material(shader);
         pointerMaterial = new Material(shader);
 
-        laser = NewLine("Pointer laser", transform, pointerMaterial, 0.004f);
+        laser = NewLine("Pointer laser", transform, pointerMaterial, 0.006f);
         laser.useWorldSpace = true;
         laser.positionCount = 2;
-        laser.startColor = new Color(pointerColor.r, pointerColor.g, pointerColor.b, 1);
-        laser.endColor = pointerColor;
+        laser.startColor = laser.endColor = pointerColor;
         laser.enabled = false;
 
         var sphere = GameObject.CreatePrimitive(PrimitiveType.Sphere);
         sphere.name = "Pointer dot";
         Destroy(sphere.GetComponent<Collider>());
         sphere.transform.SetParent(transform, false);
-        sphere.transform.localScale = Vector3.one * 0.035f;
-        var dotMaterial = new Material(shader) { color = pointerColor };
+        sphere.transform.localScale = Vector3.one * 0.04f;
+        var dotMaterial = new Material(shader) { color = lineColor }; // the dot marks where the line will be drawn
         sphere.GetComponent<MeshRenderer>().sharedMaterial = dotMaterial;
         dot = sphere.transform;
         dot.gameObject.SetActive(false);
@@ -187,19 +186,27 @@ public sealed class VRAnnotator : MonoBehaviour
             point = h.point;
             normal = h.normal;
             anchor = item ? item.transform : room;
+            // The room shell's collider is below the visible floor tiles (no colliders),
+            // so a floor hit is moved up onto the tiles (room floor height) and lifted over rugs.
+            if (!item && Vector3.Dot(h.normal, room.up) > 0.7f && h.point.y < room.position.y + 0.03f)
+                return FloorPoint(ray, room, out point, out normal);
             return true;
         }
 
         // Nothing with a collider: fall back to the room's floor.
-        var floor = new Plane(room.up, room.position);
-        if (floor.Raycast(ray, out float d) && d <= maxDistance)
-        {
-            point = ray.GetPoint(d);
-            normal = room.up;
-            anchor = room;
-            return true;
-        }
-        return false;
+        return FloorPoint(ray, room, out point, out normal);
+    }
+
+    const float FloorLift = 0.014f; // above floor tiles and thin rugs
+
+    bool FloorPoint(Ray ray, Transform room, out Vector3 point, out Vector3 normal)
+    {
+        normal = room.up;
+        point = default;
+        var floor = new Plane(room.up, room.position + room.up * FloorLift);
+        if (!floor.Raycast(ray, out float d) || d > maxDistance) return false;
+        point = ray.GetPoint(d);
+        return true;
     }
 
     static LineRenderer NewLine(string name, Transform parent, Material material, float width, GameObject host = null)

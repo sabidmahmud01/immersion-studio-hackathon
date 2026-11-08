@@ -14,10 +14,10 @@ using UnityEngine.XR;
 /// </summary>
 public sealed class VRPerspective : MonoBehaviour
 {
-    public enum Body { Adult, Toddler, Cat }
+    public enum Body { Normal, Adult, Toddler, Cat }
 
-    public Body body = Body.Adult;
-    [Range(1.2f, 2.1f)] public float adultHeight = 1.70f;
+    public Body body = Body.Normal;   // start at the VR user's real height
+    [Range(1.2f, 2.1f)] public float adultHeight = 1.60f;
     public const float ToddlerHeight = 0.90f, CatEyeHeight = 0.25f;
     public const float MinHeight = 1.20f, MaxHeight = 2.10f, HeightStep = 0.05f;
 
@@ -33,7 +33,10 @@ public sealed class VRPerspective : MonoBehaviour
     float modelHeight;
     Shader unlit;
 
+    float naturalEye; // the VR user's real eye height (no offset)
+
     public float EyeHeight =>
+        body == Body.Normal ? naturalEye :
         body == Body.Cat ? CatEyeHeight :
         body == Body.Toddler ? ToddlerHeight - 0.10f :
         adultHeight - 0.11f;
@@ -84,11 +87,11 @@ public sealed class VRPerspective : MonoBehaviour
         // With a headset, wait until it is tracked so we measure the person's real eye height.
         bool headsetReady = !XRSettings.isDeviceActive ||
             (InputDevices.GetDeviceAtXRNode(XRNode.Head).TryGetFeatureValue(CommonUsages.isTracked, out bool tracked) && tracked);
+        // Eye height the headset has with only the XR Origin's own offset.
+        naturalEye = head.position.y - floor - (offsetObject.localPosition.y - BaseOffset);
         if (pendingApply && headsetReady)
         {
-            // Eye height the headset would have with only the XR Origin's own offset.
-            float natural = head.position.y - floor - (offsetObject.localPosition.y - BaseOffset);
-            extraOffset = EyeHeight - natural;
+            extraOffset = body == Body.Normal ? 0f : EyeHeight - naturalEye;
             pendingApply = false;
         }
 
@@ -105,6 +108,8 @@ public sealed class VRPerspective : MonoBehaviour
     void UpdateModel(float floor)
     {
         float height = body == Body.Adult ? adultHeight : body == Body.Toddler ? ToddlerHeight : 0;
+        if (body == Body.Normal) // real height, rounded so the model isn't rebuilt every frame
+            height = Mathf.Clamp(Mathf.Round((naturalEye + 0.11f) / HeightStep) * HeightStep, MinHeight, MaxHeight);
         if (!model || modelBody != body || !Mathf.Approximately(modelHeight, height))
         {
             if (model) Destroy(model.gameObject);
@@ -193,7 +198,7 @@ public sealed class VRPerspective : MonoBehaviour
         GUI.depth = -10; // draw above Room Studio
         if (panelStyle == null) MakeStyles();
 
-        const float w = 470, h = 44;
+        const float w = 586, h = 44;
         // Top bar, right side. If the window is too narrow, use the bottom bar instead
         // so Room Studio's own toolbar buttons are never covered.
         float sidebar = Screen.width >= 1100 ? 360 : 280;
@@ -206,7 +211,7 @@ public sealed class VRPerspective : MonoBehaviour
 
         GUI.Label(new Rect(x, y, 70, 30), "VR VIEW", labelStyle);
         x += 72;
-        foreach (var b in new[] { Body.Adult, Body.Toddler, Body.Cat })
+        foreach (var b in new[] { Body.Normal, Body.Adult, Body.Toddler, Body.Cat })
         {
             if (GUI.Button(new Rect(x, y, 76, 30), b.ToString(), body == b ? activeStyle : buttonStyle)) Select(b);
             x += 80;
