@@ -10,8 +10,11 @@ public sealed class RoomDoor : MonoBehaviour
     RoomDoor pair;
     bool driven;
     Transform viewer;
+    float closeAfter;
+    const float OpenDistance=2.0f, CloseDistance=3.0f;
+    public bool WaitingToClose => Mathf.Abs(targetAngle)<.1f && Mathf.Abs(angle)>.1f && PersonInSwing();
     public bool IsOpen => Mathf.Abs(targetAngle)>.1f;
-    public Vector3 InteractionPoint => hinge.TransformPoint(new Vector3(leafWidth*.7f,1,0));
+    public Vector3 InteractionPoint => transform.TransformPoint(hinge.localPosition+closedRotation*new Vector3(leafWidth*.5f,1,0));
 
     public static RoomDoor Create(Transform source, GameObject leafPrefab, Transform head)
     {
@@ -96,28 +99,29 @@ public sealed class RoomDoor : MonoBehaviour
         float scale=Mathf.Max(.001f,hinge.lossyScale.x);
         return new Vector2(p.x,p.z).magnitude<leafWidth+.22f/scale && p.y>-.2f && p.y<3;
     }
-    public bool Toggle()
-    {
-        if(driven)return false;
-        if(IsOpen)
-        {
-            if(PersonInSwing())return false;
-            targetAngle=0;
-        }
-        else
-        {
-            // Swing away from the person standing in front of the closed door.
-            var normal=transform.TransformDirection(closedRotation*Vector3.forward);
-            targetAngle=viewer && Vector3.Dot(viewer.position-hinge.position,normal)>=0?95:-95;
-        }
-        return true;
-    }
     void Update()
     {
-        if(driven || !hinge)return;
+        if(driven || !hinge || !viewer)return;
+        // Each full-size door watches the headset directly, independent of controller tracking,
+        // grip state, button bindings, aiming and line-of-sight raycasts.
+        var offset=viewer.position-InteractionPoint;
+        float distance=new Vector2(offset.x,offset.z).magnitude;
+        bool nearby=distance<OpenDistance && Mathf.Abs(offset.y)<3;
+        if(nearby)
+        {
+            closeAfter=Time.time+1.25f;
+            if(!IsOpen)
+            {
+                var normal=transform.TransformDirection(closedRotation*Vector3.forward);
+                float direction=Mathf.Abs(angle)>5?Mathf.Sign(angle):(Vector3.Dot(viewer.position-hinge.position,normal)>=0?1:-1);
+                targetAngle=direction*95;
+            }
+        }
+        else if(distance>CloseDistance && Time.time>=closeAfter && !PersonInSwing())targetAngle=0;
         if(Mathf.Abs(targetAngle)<.1f && PersonInSwing() && Mathf.Abs(angle)>.1f)return;
         angle=Mathf.MoveTowards(angle,targetAngle,100*Time.deltaTime);
         hinge.localRotation=closedRotation*Quaternion.Euler(0,angle,0);
         if(pair && pair.hinge){pair.hinge.localRotation=pair.closedRotation*Quaternion.Euler(0,angle,0);pair.angle=angle;pair.targetAngle=targetAngle;}
     }
 }
+
