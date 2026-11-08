@@ -10,9 +10,6 @@ public sealed class RoomVRControls : MonoBehaviour
     [Range(.3f,2f)] public float walkSpeed=1.2f;
     [Range(.1f,.5f)] public float stickDeadzone=.2f;
     [Range(15f,120f)] public float turnSpeed=60f;
-    [Range(10f,60f)] public float lookSpeed=30f;
-    public bool allowStickPitch=true;
-    [Range(0f,45f)] public float maxLookPitch=30f;
     const float BodyRadius=.15f;
     CapsuleCollider bodyProbe;
     Transform head,rightHand,rooms,room;
@@ -85,17 +82,19 @@ public sealed class RoomVRControls : MonoBehaviour
         var device=InputDevices.GetDeviceAtXRNode(XRNode.LeftHand);
         if(!device.isValid || !device.TryGetFeatureValue(CommonUsages.isTracked,out bool tracked) || !tracked)return;
         device.TryGetFeatureValue(CommonUsages.primary2DAxis,out Vector2 stick);
-        device.TryGetFeatureValue(CommonUsages.primary2DAxisClick,out bool resetPitch);
-        float yaw=StickAxis(stick.x),pitch=allowStickPitch?StickAxis(stick.y):0;
-        if(yaw==0 && pitch==0 && !resetPitch)return;
-        float dt=Mathf.Min(Time.deltaTime,.05f);
-        var angles=transform.eulerAngles;
-        float tilt=Mathf.DeltaAngle(0,angles.x);
-        tilt=resetPitch?0:Mathf.Clamp(tilt-pitch*lookSpeed*dt,-maxLookPitch,maxLookPitch);
+        ApplyLook(stick,Time.deltaTime);
+    }
+    void ApplyLook(Vector2 stick,float deltaTime)
+    {
+        // Only the horizontal stick axis turns the rig. Vertical looking belongs to the headset.
+        float yaw=StickAxis(stick.x);
+        if(yaw==0)return;
+        float dt=Mathf.Min(deltaTime,.05f);
+        float heading=transform.eulerAngles.y+yaw*turnSpeed*dt;
         // Rotate around the headset, not the rig origin: seated/room-scale offsets
         // must not orbit the player through a wall. Never overwrite tracked camera pose.
         var pivot=head.position;
-        transform.rotation=Quaternion.Euler(tilt,angles.y+yaw*turnSpeed*dt,0);
+        transform.rotation=Quaternion.Euler(0,heading,0);
         transform.position+=pivot-head.position;
         SyncViewMarker();
     }
