@@ -6,7 +6,7 @@ using UnityEngine.XR;
 
 /// <summary>
 /// VR pointing and annotation (left controller).
-///   Left trigger, half pressed : laser pointer + dot (also visible in the desktop view)
+///   Tracked left controller    : always-visible aiming laser + surface dot
 ///   Left trigger, fully pressed: draw a line on whatever you point at
 ///   Y button                   : undo the last line
 /// A line is anchored to the furniture it was started on (moves with it),
@@ -14,7 +14,8 @@ using UnityEngine.XR;
 /// </summary>
 public sealed class VRAnnotator : MonoBehaviour
 {
-    public float pointThreshold = 0.02f;   // trigger amount that shows the pointer (lightest touch)
+    public bool alwaysShowPointer = true;
+    public float pointThreshold = 0.02f;   // used only when alwaysShowPointer is disabled
     public float drawThreshold = 0.6f;     // trigger amount that draws
     public float maxDistance = 15f;
     public float lineWidth = 0.012f;
@@ -30,10 +31,26 @@ public sealed class VRAnnotator : MonoBehaviour
     Transform dot;
     LineRenderer stroke;
     readonly List<Vector3> strokeWorld = new List<Vector3>();
-    readonly Stack<GameObject> history = new Stack<GameObject>();
+    readonly Stack<List<GameObject>> history = new Stack<List<GameObject>>();
+    List<GameObject> gesture;
+    Transform strokeAnchor;
+    public float maxSurfaceGap = 0.35f;
+
+    // Query-only mesh colliders live in a separate physics scene: they cannot
+    // change walking, grabbing, or furniture placement collisions.
+    sealed class Surface
+    {
+        public MeshFilter mesh;
+        public Renderer renderer;
+        public MeshCollider query;
+    }
+    readonly List<Surface> surfaces = new List<Surface>();
+    Scene queryScene;
+    Transform cachedRoom;
+    float refreshAt;
     bool lastUndo;
 
-    public int LineCount => history.Count(h => h);
+    public int LineCount => history.Count(group => group.Any(go => go));
     public bool PointerVisible => laser && laser.enabled;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -87,23 +104,25 @@ public sealed class VRAnnotator : MonoBehaviour
             device.TryGetFeatureValue(CommonUsages.trigger, out trigger);
             device.TryGetFeatureValue(CommonUsages.secondaryButton, out undo); // Y
         }
-        if (!tracked) trigger = 0;
-        Tick(new Ray(leftHand.position, leftHand.forward), trigger, undo);
+        Tick(new Ray(leftHand.position, leftHand.forward), trigger, undo, tracked);
     }
 
     /// <summary>One frame of input: pointer ray, trigger amount (0-1), undo button held.</summary>
-    public void Tick(Ray ray, float trigger, bool undoHeld)
+    public void Tick(Ray ray, float trigger, bool undoHeld, bool tracked = true)
     {
+        if (!tracked) { trigger = 0; undoHeld = false; }
         if (undoHeld && !lastUndo) Undo();
         lastUndo = undoHeld;
 
-        bool pointing = trigger >= pointThreshold;
-        bool drawing = trigger >= drawThreshold;
+        bool pointing = tracked && (alwaysShowPointer || trigger >= pointThreshold);
+        bool drawing = tracked && trigger >= drawThreshold;
         Vector3 point = default, normal = Vector3.up;
         Transform anchor = null;
         bool hit = pointing && Cast(ray, out point, out normal, out anchor);
 
         laser.enabled = pointing;
+        laser.widthMultiplier = drawing ? 0.006f : 0.0025f;
+        laser.startColor = laser.endColor = drawing ? lineColor : pointerColor;
         dot.gameObject.SetActive(hit);
         if (pointing)
         {
@@ -112,18 +131,24 @@ public sealed class VRAnnotator : MonoBehaviour
         }
         if (hit) dot.position = point;
 
+        if (!drawing) gesture = null;
         if (drawing && hit)
         {
             var surface = point + normal * 0.006f; // lift off the surface to avoid flicker
+            // Compare in the anchor's current pose, including furniture moved by the PC.
+            var previous = stroke && stroke.positionCount > 0
+                ? stroke.transform.TransformPoint(stroke.GetPosition(stroke.positionCount - 1)) : surface;
+            if (stroke && (anchor != strokeAnchor || Vector3.Distance(previous, surface) > maxSurfaceGap))
+                EndStroke();
             if (!stroke) BeginStroke(anchor);
-            if (strokeWorld.Count == 0 || Vector3.Distance(strokeWorld[strokeWorld.Count - 1], surface) > 0.008f)
+            if (strokeWorld.Count == 0 || Vector3.Distance(previous, surface) > 0.008f)
             {
                 strokeWorld.Add(surface);
                 stroke.positionCount = strokeWorld.Count;
                 stroke.SetPosition(strokeWorld.Count - 1, stroke.transform.InverseTransformPoint(surface));
             }
         }
-        else if (!drawing && stroke)
+        else if (stroke)
         {
             EndStroke();
         }
@@ -132,10 +157,13 @@ public sealed class VRAnnotator : MonoBehaviour
     public void Undo()
     {
         if (stroke) EndStroke();
+        gesture = null;
         while (history.Count > 0)
         {
             var last = history.Pop();
-            if (last) { Destroy(last); return; }
+            bool alive = last.Any(go => go);
+            foreach (var go in last) if (go) Destroy(go);
+            if (alive) return;
         }
     }
 
@@ -152,7 +180,9 @@ public sealed class VRAnnotator : MonoBehaviour
         stroke.numCapVertices = 4;
         stroke.numCornerVertices = 4;
         strokeWorld.Clear();
-        history.Push(go);
+        strokeAnchor = anchor;
+        if (gesture == null) { gesture = new List<GameObject>(); history.Push(gesture); }
+        gesture.Add(go);
     }
 
     void EndStroke()
@@ -165,6 +195,7 @@ public sealed class VRAnnotator : MonoBehaviour
             stroke.SetPosition(1, p + stroke.transform.InverseTransformVector(Vector3.up * 0.01f));
         }
         stroke = null;
+        strokeAnchor = null;
         strokeWorld.Clear();
     }
 
@@ -174,27 +205,71 @@ public sealed class VRAnnotator : MonoBehaviour
         point = default; normal = Vector3.up; anchor = room;
         if (!room) return false;
 
-        foreach (var h in Physics.RaycastAll(ray, maxDistance, ~0, QueryTriggerInteraction.Collide).OrderBy(h => h.distance))
+        RefreshSurfaces(room);
+        var candidates = new List<Surface>();
+        foreach (var s in surfaces)
         {
-            var c = h.collider;
-            if (!c || c.transform.IsChildOf(rig)) continue;               // own hands, miniature
-            if (c.transform == room) continue;                              // room bounding box
-            if (!c.transform.IsChildOf(room)) continue;                     // other rooms / UI
-            if (c.name.StartsWith("Outside floor plan ")) continue;          // placement-only blockers
-            var item = c.GetComponentInParent<Grabbable>();
-            if (item && item.isCamera) continue;
+            if (!s.mesh || !s.renderer || !s.renderer.enabled || !s.mesh.gameObject.activeInHierarchy) continue;
+            if (!s.renderer.bounds.IntersectRay(ray, out float entry) || entry > maxDistance) continue;
+            s.query.transform.SetPositionAndRotation(s.mesh.transform.position, s.mesh.transform.rotation);
+            s.query.transform.localScale = s.mesh.transform.lossyScale;
+            if (s.query.sharedMesh != s.mesh.sharedMesh) s.query.sharedMesh = s.mesh.sharedMesh;
+            candidates.Add(s);
+        }
+        Physics.SyncTransforms();
+        float nearest = maxDistance;
+        bool found = false;
+        foreach (var s in candidates)
+        {
+            if (!s.query.Raycast(ray, out var h, nearest)) continue;
+            nearest = h.distance;
             point = h.point;
             normal = h.normal;
-            anchor = item ? item.transform : room;
-            // The room shell's collider is below the visible floor tiles (no colliders),
-            // so a floor hit is moved up onto the tiles (room floor height) and lifted over rugs.
-            if (!item && Vector3.Dot(h.normal, room.up) > 0.7f && h.point.y < room.position.y + 0.03f)
-                return FloorPoint(ray, room, out point, out normal);
-            return true;
+            var item = s.mesh.GetComponentInParent<Grabbable>();
+            // Doors and other fixed meshes also retain their own moving annotations.
+            anchor = item ? item.transform : s.mesh.transform;
+            found = true;
         }
+        if (found) return true;
 
         // Nothing with a collider: fall back to the room's floor.
         return FloorPoint(ray, room, out point, out normal);
+    }
+
+    void RefreshSurfaces(Transform room)
+    {
+        if (cachedRoom == room && Time.unscaledTime < refreshAt) return;
+        cachedRoom = room;
+        refreshAt = Time.unscaledTime + 0.5f;
+        if (!queryScene.IsValid())
+            queryScene = SceneManager.CreateScene("Annotation surface queries " + System.Guid.NewGuid().ToString("N"),
+                new CreateSceneParameters(LocalPhysicsMode.Physics3D));
+        var meshes = room.GetComponentsInChildren<MeshFilter>(true)
+            .Where(m => m.sharedMesh && m.GetComponent<Renderer>() && m.name != "Placement Indicator"
+                && !(m.GetComponentInParent<Grabbable>()?.isCamera ?? false)).ToArray();
+        for (int i = surfaces.Count - 1; i >= 0; i--)
+        {
+            if (surfaces[i].mesh && meshes.Contains(surfaces[i].mesh)) continue;
+            Destroy(surfaces[i].query.gameObject);
+            surfaces.RemoveAt(i);
+        }
+        foreach (var mesh in meshes)
+        {
+            if (surfaces.Any(s => s.mesh == mesh)) continue;
+            var go = new GameObject("Annotation query: " + mesh.name);
+            go.hideFlags = HideFlags.HideInHierarchy | HideFlags.DontSave;
+            SceneManager.MoveGameObjectToScene(go, queryScene);
+            var query = go.AddComponent<MeshCollider>();
+            query.sharedMesh = mesh.sharedMesh;
+            surfaces.Add(new Surface { mesh = mesh, renderer = mesh.GetComponent<Renderer>(), query = query });
+        }
+    }
+
+    void OnDestroy()
+    {
+        if (queryScene.IsValid() && queryScene.isLoaded) SceneManager.UnloadSceneAsync(queryScene);
+        if (lineMaterial) Destroy(lineMaterial);
+        if (pointerMaterial) Destroy(pointerMaterial);
     }
 
     const float FloorLift = 0.014f; // above floor tiles and thin rugs
